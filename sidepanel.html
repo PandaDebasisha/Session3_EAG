@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="sidepanel.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Shopping Copilot</title>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+        </svg>
+        <span>Shopping Copilot</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="compare">Compare</button>
+      <button class="tab-btn" data-tab="logs">Logs</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="content">
+      <!-- Compare Tab -->
+      <section id="compare" class="tab-pane active">
+        <div class="hero-section">
+          <h2>Find the Best Deal</h2>
+          <p>AI will analyze the current product, search the web, and compare specs and prices across stores.</p>
+          <button id="analyze-btn" class="primary-btn">
+            <span class="btn-text">Analyze Current Page</span>
+            <span class="loader hidden"></span>
+          </button>
+        </div>
+        <div id="results-container" class="hidden">
+           <h3>Comparison Results</h3>
+           <div class="glass-card" id="results-content">
+             <!-- Results will be injected here -->
+           </div>
+        </div>
+      </section>
+
+      <!-- Logs Tab -->
+      <section id="logs" class="tab-pane hidden">
+        <div class="logs-header">
+           <h3 style="margin: 0;">Execution Logs</h3>
+           <button id="download-logs-btn" class="secondary-btn">Download .txt</button>
+        </div>
+        <div class="logs-container" id="logs-content">
+           <div class="log-entry system">Agent initialized. Waiting for action...</div>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="settings" class="tab-pane hidden">
+        <h3>Configuration</h3>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px;">Provide your API keys to enable agent functionalities.</p>
+        
+        <div class="form-group">
+          <label for="gemini-key">Gemini API Key</label>
+          <input type="password" id="gemini-key" placeholder="Enter your Gemini API Key">
+          <p class="help-text">Required to run the AI Copilot. Get one from Google AI Studio.</p>
+        </div>
+        
+        <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+        <div id="settings-status" class="status-msg hidden"></div>
+      </section>
+    </main>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
